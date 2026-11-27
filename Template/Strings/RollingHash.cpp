@@ -7,7 +7,7 @@ mt19937 rng((uint32_t)chrono::steady_clock::now().time_since_epoch().count());
 const ll HASH_BASE = uniform_int_distribution<ll>(256,1000000000)(rng);
 
 template<int MOD> struct RollingHash{
-    vi base, hash;
+    vector<ll> base, hash;
 
     RollingHash(const string &s): base(sz(s)+1), hash(sz(s)+1){
         base[0] = 1;
